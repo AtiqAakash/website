@@ -72,14 +72,29 @@ input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--li
   .lbl{display:block;font-size:.8rem;color:var(--mute)}
 }
 @media (min-width:821px){.lbl{display:none}}
+
+.top{margin-top:28px}
+.top h2{margin:0;font-size:1.25rem;letter-spacing:-.01em}
+.top .sub{margin:2px 0 12px;color:var(--mute);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card .rank{width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.card .contact{margin-top:2px;font-size:.9rem}
+.card .btn{margin-top:auto;width:100%}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>Candidates ready to join</h1>
-  <p>Filter by visa status and availability, then download the CV.</p>
+  <p>Immediate joining. Filter by visa status, then download the CV.</p>
 </header>
+
+<section class="top" aria-labelledby="toph">
+  <h2 id="toph">Top 5 to prioritise</h2>
+  <p class="sub">In order. Immediate joining, visa available.</p>
+  <div class="cards" id="cards"></div>
+</section>
 
 <div class="layout">
   <aside class="filters" aria-label="Filters">
@@ -92,7 +107,7 @@ input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--li
       <label class="f" for="avail">Available within</label>
       <select id="avail">
         <option value="all">Any time</option>
-        <option value="0">Immediately</option>
+        <option value="0">Immediate joining</option>
         <option value="3">3 months</option>
         <option value="6">6 months</option>
         <option value="12">12 months</option>
@@ -115,7 +130,7 @@ input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--li
 </div>
 
 <script>
-const DATA = [{"name": "A.L. Numan", "role": "Product Designer (UI/UX)", "city": "Bærum", "phone": "+47 968 48 191", "email": "", "visa": "Job seeker", "avail": 0, "cv": "Numan_CV.pdf", "availLabel": "Immediately"}, {"name": "Ansarul Kabir", "role": "Software & Platform Engineer", "city": "Oslo", "phone": "+47 463 83 379", "email": "ansarulsohan@gmail.com", "visa": "Dependent", "avail": 0, "cv": "Ansarul_Kabir_CV_Defendable.pdf", "availLabel": "Immediately"}, {"name": "Boishakhi Ghosh Mukta", "role": "Software Developer", "city": "Oslo", "phone": "+47 966 32 609", "email": "bgmukta11@gmail.com", "visa": "Dependent", "avail": 0, "cv": "Boishakhi_CV.pdf", "availLabel": "Immediately"}, {"name": "Md Faisal Ibnea Hossain", "role": "Junior IT Support / Cloud Security", "city": "Stavanger", "phone": "+47 968 10 121", "email": "faisalhossain477@gmail.com", "visa": "Student", "avail": 0, "cv": "Faisal_IT_Support_CV_Cu.pdf", "availLabel": "Immediately"}, {"name": "Md Mahamodul Islam", "role": "IT Support Engineer", "city": "Oslo", "phone": "+47 465 57 162", "email": "mdmahamodul1998@gmail.com", "visa": "Dependent", "avail": 0, "cv": "IT_Support_Resume_Mahamodul__1_.pdf", "availLabel": "Immediately"}, {"name": "Md Zubayar", "role": "Electrical & Electronics Engineer (Signal Processing)", "city": "Oslo", "phone": "+47 967 15 306", "email": "zubayarofficial@gmail.com", "visa": "Researcher", "avail": 0, "cv": "Md_Zubayar_master_CV_overleaf_ENG.pdf", "availLabel": "Immediately"}, {"name": "Ruhit Rafian Prinon", "role": "Cybersecurity & Cloud Software Engineer", "city": "Norway", "phone": "+47 967 51 307", "email": "ruhitrafian661@gmail.com", "visa": "Dependent", "avail": 0, "cv": "Technical_Resume_SWD.pdf", "availLabel": "Immediately"}, {"name": "S M Shahed Al Mamun", "role": "IT Support", "city": "Oslo", "phone": "+47 969 51 243", "email": "mamun.shahed@gmail.com", "visa": "Pending", "avail": 0, "cv": "Shahed_Mamun_CV__1_.pdf", "availLabel": "Immediately"}, {"name": "Sheikh Tawfique Elahi", "role": "Electrical & Automation Engineer", "city": "Oslo", "phone": "+47 972 55 611", "email": "sheikhtawfiqueee@gmail.com", "visa": "Student", "avail": 0, "cv": "Sheikh_Tawfique_Elahi_CV.pdf", "availLabel": "Immediately"}];
+const DATA = [{"name": "Md Zubayar", "role": "Electrical & Electronics Engineer (Signal Processing)", "city": "Oslo", "phone": "+47 967 15 306", "email": "zubayarofficial@gmail.com", "visa": "Researcher", "avail": 0, "cv": "Md_Zubayar_master_CV_overleaf_ENG.pdf", "rank": 1, "availLabel": "Immediate joining"}, {"name": "Md Mahamodul Islam", "role": "IT Support Engineer", "city": "Oslo", "phone": "+47 465 57 162", "email": "mdmahamodul1998@gmail.com", "visa": "Dependent", "avail": 0, "cv": "IT_Support_Resume_Mahamodul__1_.pdf", "rank": 2, "availLabel": "Immediate joining"}, {"name": "Ansarul Kabir", "role": "Software & Platform Engineer", "city": "Oslo", "phone": "+47 463 83 379", "email": "ansarulsohan@gmail.com", "visa": "Dependent", "avail": 0, "cv": "Ansarul_Kabir_CV_Defendable.pdf", "rank": 3, "availLabel": "Immediate joining"}, {"name": "Ruhit Rafian Prinon", "role": "Cybersecurity & Cloud Software Engineer", "city": "Norway", "phone": "+47 967 51 307", "email": "ruhitrafian661@gmail.com", "visa": "Dependent", "avail": 0, "cv": "Technical_Resume_SWD.pdf", "rank": 4, "availLabel": "Immediate joining"}, {"name": "A.L. Numan", "role": "Product Designer (UI/UX)", "city": "Bærum", "phone": "+47 968 48 191", "email": "", "visa": "Job seeker", "avail": 0, "cv": "Numan_CV.pdf", "rank": 5, "availLabel": "Immediate joining"}, {"name": "Boishakhi Ghosh Mukta", "role": "Software Developer", "city": "Oslo", "phone": "+47 966 32 609", "email": "bgmukta11@gmail.com", "visa": "Dependent", "avail": 0, "cv": "Boishakhi_CV.pdf", "rank": 0, "availLabel": "Immediate joining"}, {"name": "Hina Anser", "role": "Data Engineer", "city": "Oslo", "phone": "+47 413 43 235", "email": "hina.anser2@gmail.com", "visa": "Job seeker", "avail": 0, "cv": "Hina_Anser_CV_Data_Engineer.pdf", "rank": 0, "availLabel": "Immediate joining"}, {"name": "Md Faisal Ibnea Hossain", "role": "Junior IT Support / Cloud Security", "city": "Stavanger", "phone": "+47 968 10 121", "email": "faisalhossain477@gmail.com", "visa": "Student", "avail": 0, "cv": "Faisal_IT_Support_CV_Cu.pdf", "rank": 0, "availLabel": "Immediate joining"}, {"name": "S M Shahed Al Mamun", "role": "IT Support", "city": "Oslo", "phone": "+47 969 51 243", "email": "mamun.shahed@gmail.com", "visa": "Pending", "avail": 0, "cv": "Shahed_Mamun_CV__1_.pdf", "rank": 0, "availLabel": "Immediate joining"}, {"name": "Sheikh Tawfique Elahi", "role": "Electrical & Automation Engineer", "city": "Oslo", "phone": "+47 972 55 611", "email": "sheikhtawfiqueee@gmail.com", "visa": "Student", "avail": 0, "cv": "Sheikh_Tawfique_Elahi_CV.pdf", "rank": 0, "availLabel": "Immediate joining"}];
 const VISAS = ["Student","Researcher","Dependent","Job seeker","Pending"];
 const $ = s => document.querySelector(s);
 const state = {q:"", visa:new Set(), avail:"all"};
@@ -177,6 +192,18 @@ $("#csv").addEventListener("click",()=>{
   const blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="candidates.csv";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+DATA.filter(d=>d.rank).sort((a,b)=>a.rank-b.rank).forEach(d=>{
+  const c=el("div","card");
+  c.append(el("div","rank",String(d.rank)),el("div","name",d.name),el("div","role",d.role+" · "+d.city));
+  const t=el("div"); t.append(el("span","tag",d.visa)); c.append(t);
+  const k=el("div","contact");
+  const p=el("a",null,d.phone); p.href="tel:"+d.phone.replace(/\s/g,""); k.append(p);
+  if(d.email){const m=el("a",null,d.email);m.href="mailto:"+d.email;k.append(m);}
+  c.append(k);
+  const b=el("a","btn primary","Download CV"); b.href=d.cv; b.setAttribute("download",""); b.setAttribute("aria-label","Download CV for "+d.name); c.append(b);
+  $("#cards").append(c);
 });
 render();
 </script>
